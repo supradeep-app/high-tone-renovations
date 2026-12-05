@@ -447,7 +447,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Free estimate</p><h2>Tell us about your project</h2></div>
-        <p>Contact for more information and estimates. Send a few details and we'll call within one business day.</p>
+        <p>Contact for more information and estimates. Send a few details and we'll call within 1 to 2 business days.</p>
       </div>
       <div class="contact">
         <div class="info">
@@ -527,7 +527,7 @@ window.siteConfig.then(function(c){if(c&&c.web3formsKey)ACCESS_KEY=c.web3formsKe
     var fd=new FormData(form);fd.append('access_key',ACCESS_KEY);fd.append('subject','New estimate request: '+svc);fd.append('from_name','High Tone Renovations website');
     var b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
     fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
-      if(j.success){form.reset();done.textContent='Thanks, '+first+'. We got your '+svc.toLowerCase()+' request and will call you within one business day.';}
+      if(j.success){form.reset();done.textContent='Thanks, '+first+'. We got your '+svc.toLowerCase()+' request and will call you within 1 to 2 business days.';}
       else{done.textContent='Your request did not go through. Please call us at (832) 759-2015.';}
       done.hidden=false;
     }).catch(function(){done.textContent='Your request did not go through. Check your connection or call us at (832) 759-2015.';done.hidden=false;})

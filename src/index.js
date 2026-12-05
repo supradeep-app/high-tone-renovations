@@ -32,6 +32,7 @@ Rules:
 - Do not state license numbers or insurance details. If asked about licensing or insurance, say the team is happy to share that during the estimate visit.
 - Do not give structural, electrical, legal or safety advice beyond general information. Recommend a professional inspection where it matters.
 - Stay on topic (home projects). Politely decline anything unrelated.
+- If asked how fast they will hear back: the team calls within 1 to 2 business days.
 - Keep replies short and friendly: 2 to 5 sentences, plain words, no markdown headings.`;
 
 export default {
