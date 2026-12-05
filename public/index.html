@@ -10,24 +10,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Colours: matte muted-sage bands and bronze accents on a warm off-white (client's choice, Dec 2026). Flat, no drop shadows. */
+/* Colours: from the business card. Matte chocolate-brown bands, white logo, thin metallic-gold accents on warm cream. Flat, no drop shadows. */
 :root{
-  --stone:#EFEEE8; --paper:#F8F7F3; --ink:#22231F; --muted:#5E6058; --line:#DAD8CE;
-  --spruce:#3F4A3C; --spruce-2:#4D5949; --on-spruce:#FFFFFF; --on-spruce-muted:#BAC1B3;
-  --ochre:#A9825A; --ochre-ink:#16150F; --ochre-soft:#ECE2D3; --acc-text:#7A5A38; --ok:#2F7A4E; --tag:#E4E3DA;
+  --stone:#F3EFE8; --paper:#FAF8F3; --ink:#2A211D; --muted:#6A5F57; --line:#E0D8CC;
+  --spruce:#3A2E2A; --spruce-2:#4A3C36; --on-spruce:#FFFFFF; --on-spruce-muted:#CBC0B4;
+  --ochre:#C9A46A; --ochre-ink:#2A211D; --ochre-soft:#F1E6D2; --acc-text:#86672F; --ok:#2F7A4E; --tag:#EAE3D8;
   --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --wrap:1160px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --stone:#151814; --paper:#1D211C; --ink:#E9E8E2; --muted:#A3A69C; --line:#343A32;
-  --spruce:#2C352A; --spruce-2:#3A4537; --on-spruce:#FFFFFF; --on-spruce-muted:#B4BCAD;
-  --ochre:#B58D63; --ochre-ink:#16150F; --ochre-soft:#2E2A22; --acc-text:#C9A47A; --ok:#5DBB84; --tag:#2A3028; color-scheme:dark}}
+  --stone:#1A1513; --paper:#241D1A; --ink:#EEE7DD; --muted:#ADA196; --line:#3D332E;
+  --spruce:#2E2421; --spruce-2:#3D312C; --on-spruce:#FFFFFF; --on-spruce-muted:#C2B6A9;
+  --ochre:#C9A46A; --ochre-ink:#1A1513; --ochre-soft:#33291F; --acc-text:#D4B47E; --ok:#5DBB84; --tag:#2E2622; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --stone:#151814; --paper:#1D211C; --ink:#E9E8E2; --muted:#A3A69C; --line:#343A32;
-  --spruce:#2C352A; --spruce-2:#3A4537; --on-spruce:#FFFFFF; --on-spruce-muted:#B4BCAD;
-  --ochre:#B58D63; --ochre-ink:#16150F; --ochre-soft:#2E2A22; --acc-text:#C9A47A; --ok:#5DBB84; --tag:#2A3028; color-scheme:dark}
+  --stone:#1A1513; --paper:#241D1A; --ink:#EEE7DD; --muted:#ADA196; --line:#3D332E;
+  --spruce:#2E2421; --spruce-2:#3D312C; --on-spruce:#FFFFFF; --on-spruce-muted:#C2B6A9;
+  --ochre:#C9A46A; --ochre-ink:#1A1513; --ochre-soft:#33291F; --acc-text:#D4B47E; --ok:#5DBB84; --tag:#2E2622; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -53,7 +53,7 @@ p{margin:0}
 .preview .wrap{padding-block:.45rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 
 /* Header */
-header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--spruce);color:var(--on-spruce)}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--spruce);color:var(--on-spruce);border-bottom:1px solid var(--ochre)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
 .brand b{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase}
@@ -185,7 +185,7 @@ fieldset input{width:auto!important;accent-color:var(--ochre)}
 .done{grid-column:1/-1;background:var(--ochre-soft);border:1px solid var(--ochre);border-radius:4px;padding:1rem;font-size:.95rem}
 @media (max-width:560px){form.quote{grid-template-columns:1fr;padding:1.25rem}}
 
-footer.site{background:var(--spruce);color:var(--on-spruce-muted);border-top:1px solid var(--spruce-2);font-size:.9rem}
+footer.site{background:var(--spruce);color:var(--on-spruce-muted);border-top:1px solid var(--ochre);font-size:.9rem}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.75rem}
 
 /* On light surfaces the accent text uses the darker bronze for contrast */
