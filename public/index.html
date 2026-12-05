@@ -232,7 +232,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
 .ai-ts{padding:0 .75rem .5rem}
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"High Tone Renovations","telephone":"+1-832-759-2015","email":"Hightonerenovations@yahoo.com","founder":{"@type":"Person","name":"David Guerra"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"High Tone Renovations","telephone":"+1-832-759-2015","email":"Hightonerenovations@yahoo.com","areaServed":"Houston, TX","founder":{"@type":"Person","name":"David Guerra"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -269,7 +269,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">General contractor · [Your City, State] <span class="ph">Placeholder</span></p>
+        <p class="eyebrow">General contractor · Houston area</p>
         <h1>Renovate. Landscape. <em>Build new.</em></h1>
         <p class="lede">One crew for kitchens and baths, outdoor living and ground-up custom homes. We handle design, permits and inspections, and you get one schedule, one point of contact and a fixed written estimate.</p>
         <div class="ctas">
@@ -380,7 +380,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
       </div>
       <div class="creds">
         <div class="cred"><span>Workmanship warranty</span><span>5 years</span></div>
-        <div class="cred"><span>Service area</span><span>[City] + 30 mi</span></div>
+        <div class="cred"><span>Service area</span><span>Houston area</span></div>
         <div class="cred"><span>Lead-safe certified (EPA RRP)</span><span>Yes</span></div>
       </div>
     </div>
@@ -411,7 +411,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
           <div><small>Phone</small><a class="v" href="tel:+18327592015">(832) 759-2015</a></div>
           <div><small>Email</small><a class="v" href="mailto:Hightonerenovations@yahoo.com">Hightonerenovations@yahoo.com</a></div>
           <div><small>Owner</small><span class="v">David Guerra</span></div>
-          <div><small>Office</small><span class="v">123 Main Street, [City, State]</span></div>
+          <div><small>Service area</small><span class="v">Houston and surrounding areas</span></div>
           <div><small>Hours</small><span class="v">Mon to Fri 7am to 5pm · Sat by appointment</span></div>
         </div>
         <form class="quote" id="quoteForm" novalidate>
@@ -473,7 +473,7 @@ window.siteConfig.then(function(c){ACCESS_KEY=c.web3formsKey||'';});
     err.textContent='';
     var svc=form.querySelector('input[name=service]:checked').value;
     var first=name.split(' ')[0];
-    if(!ACCESS_KEY||ACCESS_KEY.indexOf('PASTE')===0){done.textContent='Form not connected yet. Add your Web3Forms access key to turn it on.';done.hidden=false;return;}
+    if(!ACCESS_KEY){var body='Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nService: '+svc+'\n\n'+((form.details&&form.details.value)||'');window.location.href='mailto:Hightonerenovations@yahoo.com?subject='+encodeURIComponent('Estimate request: '+svc)+'&body='+encodeURIComponent(body);done.textContent='Your email app should open with your request filled in. Just press Send. If it does not open, call (832) 759-2015 or email Hightonerenovations@yahoo.com.';done.hidden=false;return;}
     var fd=new FormData(form);fd.append('access_key',ACCESS_KEY);fd.append('subject','New estimate request: '+svc);
     var b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
     fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
