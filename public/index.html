@@ -86,6 +86,12 @@ nav.main .btn{color:var(--ochre-ink);font-size:1rem;padding:.5em 1em}
 .hero .eyebrow{color:var(--on-spruce-muted);margin-bottom:1rem}
 .spec{border:1px solid var(--spruce-2);background:color-mix(in srgb,var(--spruce) 70%,transparent);border-radius:6px;padding:1.4rem;font-family:var(--f-mono);font-size:.85rem;min-width:0}
 .spec svg{width:100%;height:auto;display:block}
+.rot .fr{opacity:0;animation:svc-cycle 16s infinite}
+.rot text{fill:var(--ochre);stroke:none;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
+.rot .fr:nth-child(2){animation-delay:2s}.rot .fr:nth-child(3){animation-delay:4s}.rot .fr:nth-child(4){animation-delay:6s}.rot .fr:nth-child(5){animation-delay:8s}.rot .fr:nth-child(6){animation-delay:10s}.rot .fr:nth-child(7){animation-delay:12s}.rot .fr:nth-child(8){animation-delay:14s}
+@keyframes svc-cycle{0%{opacity:0}2%{opacity:1}10.5%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rot .fr{animation:none!important;opacity:0}.rot .fr:first-child{opacity:1}}
+
 .spec dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:1rem 0 0}
 .spec dt{color:var(--on-spruce-muted)}
 .spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -250,6 +256,14 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
     <symbol id="i-wall" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="14" y="12" width="92" height="66"/><path d="M14 34h92M14 56h92M44 12v22M76 12v22M30 34v22M60 34v22M90 34v22M44 56v22M76 56v22"/></g></symbol>
     <symbol id="i-ext" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 44 40 18l30 26v38H10z"/><rect x="31" y="58" width="18" height="24"/><path d="M70 50h40v32H70" stroke-dasharray="5 4"/><path d="M70 50l20-14 20 14" stroke-dasharray="5 4"/></g></symbol>
     <symbol id="i-wash" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 30h30l8 6h14"/><rect x="14" y="24" width="10" height="20" rx="2"/><path d="M66 36l34-14M66 36l38-2M66 36l34 10M66 36l26 22"/><path d="M10 82h100"/></g></symbol>
+    <g id="s-paint" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="30" width="80" height="26" rx="4"/><path d="M150 43h14v26h-46v16"/><rect x="111" y="85" width="14" height="40" rx="3"/></g>
+     <g id="s-kitchen" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="50" y="80" width="140" height="46"/><path d="M96 80v46M144 80v46"/><rect x="56" y="30" width="54" height="32"/><rect x="130" y="30" width="54" height="32"/><path d="M110 80V66h20v14"/></g>
+     <g id="s-bath" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 84h140v10a26 26 0 0 1-26 26H76a26 26 0 0 1-26-26z"/><path d="M70 84V40a12 12 0 0 1 24 0v4"/><path d="M80 120l-6 10M160 120l6 10"/></g>
+     <g id="s-wall" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="50" y="28" width="140" height="100"/><path d="M50 61h140M50 95h140M96 28v33M144 28v33M73 61v34M120 61v34M167 61v34M96 95v33M144 95v33"/></g>
+     <g id="s-ext" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M40 72 86 34l46 38v56H40z"/><rect x="74" y="96" width="24" height="32"/><path d="M132 84h68v44h-68M132 84l34-24 34 24" stroke-dasharray="7 6"/></g>
+     <g id="s-wash" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="56" width="18" height="34" rx="3"/><path d="M58 64h42l12 8h22"/><path d="M134 72l50-22M134 72l56-2M134 72l50 16M134 72l40 34"/><path d="M36 128h168"/></g>
+     <g id="s-land" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="76" cy="62" r="24"/><path d="M76 86v40"/><path d="M150 40l-24 52h48z"/><path d="M150 92v34"/><path d="M36 126h168"/></g>
+     <g id="s-home" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M44 74 120 22l76 52"/><path d="M60 64v64h120V64"/><rect x="108" y="92" width="24" height="36"/><rect x="72" y="80" width="22" height="18"/><rect x="146" y="80" width="22" height="18"/><path d="M160 46V28h14v28"/></g>
   </defs>
 </svg>
 
@@ -285,7 +299,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
         </div>
       </div>
       <aside class="spec" aria-label="Our services">
-        <svg viewBox="0 0 120 90" aria-hidden="true" style="color:var(--on-spruce-muted)"><use href="#i-paint"/></svg>
+        <svg class="rot" viewBox="0 0 240 166" role="img" aria-label="Our services: painting, drywall, kitchen and bathroom remodels, home extensions, power washing, landscaping and new homes" style="color:var(--on-spruce-muted)"><g class="fr"><use href="#s-paint"/><text x="120" y="156" text-anchor="middle">Painting</text></g><g class="fr"><use href="#s-wall"/><text x="120" y="156" text-anchor="middle">Drywall</text></g><g class="fr"><use href="#s-kitchen"/><text x="120" y="156" text-anchor="middle">Kitchen remodels</text></g><g class="fr"><use href="#s-bath"/><text x="120" y="156" text-anchor="middle">Bathroom remodels</text></g><g class="fr"><use href="#s-ext"/><text x="120" y="156" text-anchor="middle">Home extensions</text></g><g class="fr"><use href="#s-wash"/><text x="120" y="156" text-anchor="middle">Power washing</text></g><g class="fr"><use href="#s-land"/><text x="120" y="156" text-anchor="middle">Landscaping</text></g><g class="fr"><use href="#s-home"/><text x="120" y="156" text-anchor="middle">New homes</text></g></svg>
         <dl>
           <dt>Painting</dt><dd>Interior &amp; exterior</dd>
           <dt>Drywall</dt><dd>Install, patch, texture</dd>
