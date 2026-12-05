@@ -415,6 +415,7 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
           <div><small>Hours</small><span class="v">Mon to Fri 7am to 5pm · Sat by appointment</span></div>
         </div>
         <form class="quote" id="quoteForm" novalidate>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <label>Full name<input id="q-name" name="name" autocomplete="name" required></label>
           <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
           <label class="full">Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
@@ -446,9 +447,10 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
 
 <script>
 /* Keys come from the Cloudflare settings via /api/config, so nothing needs editing here. */
-var ACCESS_KEY='';
+/* Web3Forms access key (public by design). A WEB3FORMS_KEY setting in Cloudflare overrides it. */
+var ACCESS_KEY='d389d7ce-3d93-4a8d-9566-e3a59963ff54';
 window.siteConfig=fetch('/api/config').then(function(r){return r.json();}).catch(function(){return {};});
-window.siteConfig.then(function(c){ACCESS_KEY=c.web3formsKey||'';});
+window.siteConfig.then(function(c){if(c&&c.web3formsKey)ACCESS_KEY=c.web3formsKey;});
 (function(){
   var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
   var mq=window.matchMedia('(max-width:860px)');
@@ -474,7 +476,7 @@ window.siteConfig.then(function(c){ACCESS_KEY=c.web3formsKey||'';});
     var svc=form.querySelector('input[name=service]:checked').value;
     var first=name.split(' ')[0];
     if(!ACCESS_KEY){var body='Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nService: '+svc+'\n\n'+((form.details&&form.details.value)||'');window.location.href='mailto:Hightonerenovations@yahoo.com?subject='+encodeURIComponent('Estimate request: '+svc)+'&body='+encodeURIComponent(body);done.textContent='Your email app should open with your request filled in. Just press Send. If it does not open, call (832) 759-2015 or email Hightonerenovations@yahoo.com.';done.hidden=false;return;}
-    var fd=new FormData(form);fd.append('access_key',ACCESS_KEY);fd.append('subject','New estimate request: '+svc);
+    var fd=new FormData(form);fd.append('access_key',ACCESS_KEY);fd.append('subject','New estimate request: '+svc);fd.append('from_name','High Tone Renovations website');
     var b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
     fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
       if(j.success){form.reset();done.textContent='Thanks, '+first+'. We got your '+svc.toLowerCase()+' request and will call you within one business day.';}
