@@ -13,6 +13,18 @@ process_sec=h[h.index('<section id="process"'):h.index('</section>',h.index('<se
 footer_start=h.index('<footer class="site">',h.index('</main>'))
 tail=h[footer_start:]
 tail=tail.replace("form.addEventListener('submit',","form&&form.addEventListener('submit',",1)
+ddjs='''<script>
+(function(){
+  var dd=document.querySelector('nav.main .dd'); if(!dd) return;
+  var b=dd.querySelector('.dd-btn');
+  function set(o){dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!dd.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!dd.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);}});
+})();
+</script>
+'''
+tail=tail.replace('</body>',ddjs+'</body>',1)
 
 css='''
 <style>
@@ -65,6 +77,26 @@ section.tight{padding-block:3.5rem}
 .more a{border:1px solid var(--line);border-radius:99px;padding:.4rem .9rem;text-decoration:none;color:var(--ink);background:var(--paper);font-size:.92rem}
 .more a:hover{border-color:var(--ochre)}
 nav.main a[aria-current=page]{color:var(--on-spruce)}
+/* Services dropdown */
+nav.main .dd{position:relative}
+nav.main .dd-btn{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--on-spruce-muted);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+nav.main .dd-btn:hover,nav.main .dd-btn[aria-current=page]{color:var(--on-spruce)}
+nav.main .dd-btn::after{content:"";width:.42em;height:.42em;border-right:2px solid var(--ochre);border-bottom:2px solid var(--ochre);transform:translateY(-.15em) rotate(45deg);transition:transform .15s}
+nav.main .dd.open .dd-btn::after{transform:translateY(.1em) rotate(-135deg)}
+nav.main .sub{display:none;position:absolute;top:calc(100% + .9rem);left:-1rem;min-width:250px;background:var(--spruce);border:1px solid var(--spruce-2);border-top:2px solid var(--ochre);border-radius:0 0 6px 6px;padding:.4rem 0;list-style:none;margin:0;flex-direction:column;align-items:stretch;gap:0;z-index:60}
+nav.main .sub::before{content:"";position:absolute;left:0;right:0;top:-1rem;height:1rem}
+nav.main .sub a{display:block;padding:.55rem 1.1rem;white-space:nowrap;text-align:left}
+nav.main .sub a:hover{background:var(--spruce-2);color:var(--on-spruce)}
+nav.main .sub li.all a{color:var(--ochre);font-weight:600;border-bottom:1px solid var(--spruce-2);margin-bottom:.3rem}
+nav.main .dd.open .sub{display:flex}
+@media (hover:hover) and (min-width:861px){nav.main .dd:hover .sub,nav.main .dd:focus-within .sub{display:flex}}
+@media (max-width:860px){
+  nav.main .dd-btn{width:100%;justify-content:space-between;padding:.7rem 0}
+  nav.main .sub{position:static;min-width:0;border:0;border-left:2px solid var(--ochre);border-radius:0;padding:0 0 .4rem;margin:0 0 .3rem .2rem}
+  nav.main .sub::before{display:none}
+  nav.main .sub a{padding:.55rem 1rem}
+  nav.main .sub li.all a{border-bottom:0;margin:0}
+}
 @media (max-width:860px){.hero .spec{display:none}}
 </style>
 '''
@@ -98,8 +130,11 @@ services=[
 ]
 
 def nav(cur):
-    items=[('index.html','Home'),('services.html','Services'),('about.html','About'),('reviews.html','Reviews')]
-    lis=''.join(f'<li><a href="{u}"{" aria-current=\"page\"" if u==cur else ""}>{t}</a></li>' for u,t in items)
+    def li(u,t): return f'<li><a href="{u}"{" aria-current=\"page\"" if u==cur else ""}>{t}</a></li>'
+    svc_cur=cur=='services.html' or any(cur==f'{x[0]}.html' for x in services)
+    sub='<li class="all"><a href="services.html">All services</a></li>'+''.join(li(f'{x[0]}.html',x[2].replace('&','&amp;')) for x in services)
+    dd=f'<li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="svcMenu"{" aria-current=\"page\"" if svc_cur else ""}>Services</button><ul class="sub" id="svcMenu">{sub}</ul></li>'
+    lis=li('index.html','Home')+dd+li('about.html','About')+li('reviews.html','Reviews')
     return f'''<header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">{re.search(r'<img [^>]*alt="High Tone Renovations"[^>]*>',header).group(0)}</a>
