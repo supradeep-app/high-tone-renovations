@@ -120,6 +120,9 @@ section{padding-block:5rem}
 .svc ul{margin:0;padding:0;list-style:none;display:grid;gap:.35rem;border-top:1px solid var(--line);padding-top:1rem}
 .svc li{display:flex;gap:.5rem;font-size:.95rem}
 .svc li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;background:var(--ochre);transform:rotate(45deg)}
+.vals-b{background:var(--spruce);border-top:1px solid var(--ochre);border-bottom:1px solid var(--ochre)}
+.vals-b .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.4rem;padding-block:1.1rem;font-family:var(--f-display);font-size:clamp(1.15rem,2.2vw,1.55rem);letter-spacing:.08em;text-transform:uppercase;color:var(--on-spruce);margin:0 auto;list-style:none}
+.vals-b li[aria-hidden]{color:var(--ochre);font-size:.7em}
 .svc-cta{margin:2rem 0 0;text-align:center}
 .svc .from{margin-top:auto;font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
 
@@ -315,6 +318,9 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
     </div>
   </div>
 
+  <div class="vals-b" aria-label="Our values"><ul class="wrap">
+      <li>Trusted</li><li aria-hidden="true">◆</li><li>Dependable</li><li aria-hidden="true">◆</li><li>On time</li><li aria-hidden="true">◆</li><li>Honest pricing</li><li aria-hidden="true">◆</li><li>Clean work</li>
+    </ul></div>
   <div class="trust" aria-label="Company at a glance">
     <div class="wrap">
       <div><strong>Owner-run</strong><span>Talk directly to David</span></div>
