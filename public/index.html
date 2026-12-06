@@ -123,6 +123,11 @@ section{padding-block:5rem}
 .vals-b{background:var(--spruce);border-top:1px solid var(--ochre);border-bottom:1px solid var(--ochre)}
 .vals-b .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.4rem;padding-block:1.1rem;font-family:var(--f-display);font-size:clamp(1.15rem,2.2vw,1.55rem);letter-spacing:.08em;text-transform:uppercase;color:var(--on-spruce);margin:0 auto;list-style:none}
 .vals-b li[aria-hidden]{color:var(--ochre);font-size:.7em}
+blockquote.feature{max-width:900px;margin:0 auto;padding:clamp(1.6rem,4vw,2.6rem);border-top:3px solid var(--ochre)}
+blockquote.feature p{font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.6}
+blockquote.feature .stars{font-size:1.3rem}
+.scope{list-style:none;margin:.4rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem}
+.scope li{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:.25rem .75rem;background:var(--stone)}
 .svc-cta{margin:2rem 0 0;text-align:center}
 .svc .from{margin-top:auto;font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
 
@@ -452,14 +457,15 @@ nav.main a.call{font-weight:600;white-space:nowrap;color:var(--on-spruce)}
   <section id="reviews">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Client reviews <span class="ph">Sample reviews</span></p><h2>What homeowners say</h2></div>
-        <p>These are sample reviews for layout only. Swap in real reviews from Google, Houzz or your clients.</p>
+        <div><p class="eyebrow">Client reviews</p><h2>What homeowners say</h2></div>
+        <p>A full home remodel in Kingwood, in the homeowner's own words.</p>
       </div>
-      <div class="quotes">
-        <blockquote><span class="stars" aria-label="5 out of 5">★★★★★</span><p>They finished our kitchen a week early and the site was clean every evening. The estimate was the price we paid.</p><footer><b>Sample client</b>Kitchen remodel</footer></blockquote>
-        <blockquote><span class="stars" aria-label="5 out of 5">★★★★★</span><p>The whole downstairs was repainted in three days. Clean lines, furniture covered, and no mess left behind.</p><footer><b>Sample client</b>Interior painting</footer></blockquote>
-        <blockquote><span class="stars" aria-label="5 out of 5">★★★★★</span><p>Our old bathroom finally looks modern. New tile shower and vanity, done on schedule and on budget.</p><footer><b>Sample client</b>Bathroom remodel</footer></blockquote>
-      </div>
+      <blockquote class="feature">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>An older home that hadn't been updated in decades. We bought it and David remodeled the whole thing: a full kitchen remodel, all 3½ bathrooms, hardwood floors in place of the old carpet, plumbing and electrical, a water purification system, appliance installs and a landscape clean-up, all built to code. He was on time, prompt and responsive, and cleaned up after every stage. Highly recommend High Tone Renovations.</p>
+        <footer><b>Supradeep A.</b>Kingwood · Full home remodel</footer>
+        <ul class="scope" aria-label="Work done on this project"><li>Full kitchen remodel</li><li>3½ bathrooms</li><li>Hardwood floors</li><li>Plumbing</li><li>Electrical</li><li>Water purification</li><li>Appliances</li><li>Landscape clean-up</li></ul>
+      </blockquote>
     </div>
   </section>
 
