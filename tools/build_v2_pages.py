@@ -194,8 +194,7 @@ for s,i,t,sh,b,val,incl,faq in services:
   </div></section>
   <section class="tight process-band"><div class="wrap"><p class="eyebrow">How it works</p><h2 style="margin-bottom:1.4rem">Five simple steps</h2>
       <ol class="steps-mini"><li>Free site visit</li><li>Written estimate</li><li>Plan &amp; schedule</li><li>The work</li><li>Walkthrough</li></ol></div></section>
-  {cta}
-  <section class="tight"><div class="wrap"><p class="eyebrow">Other services</p><div class="more">{others}</div></div></section>'''
+  {cta}'''
     page(f'{s}.html',f'{T} in Houston | High Tone Renovations','services.html',main)
 
 page('about.html','About | High Tone Renovations','about.html',about_sec.replace('class="process-band"','class="tight"')+cta)
